@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Splendof Photography | Barrister Franklin Obiji</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+    --bg:#050505;
+    --bg2:#0f0f12;
+    --glass:rgba(255,255,255,0.06);
+    --border:rgba(255,255,255,0.08);
+
+    --gold:#D4AF37;
+    --gold-light:#f3d98a;
+
+    --white:#ffffff;
+    --soft:#b8b8b8;
+
+    --wa:#25D366;
+
+    --shadow:0 20px 60px rgba(0,0,0,.4);
+
+    --transition:all .4s ease;
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+    width:8px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background:var(--gold);
+}
+
+h1,h2,h3,h4{
+    font-family:'Playfair Display',serif;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* =======================
+BACKGROUND EFFECTS
+======================= */
+
+.bg-blur{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+    radial-gradient(circle at top right, rgba(212,175,55,.15), transparent 25%),
+    radial-gradient(circle at bottom left, rgba(255,255,255,.05), transparent 20%),
+    #050505;
+}
+
+.grid-overlay{
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:60px 60px;
+    z-index:-1;
+    mask-image:radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* =======================
+NAVIGATION
+======================= */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:1.2rem 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:999;
+    transition:.4s;
+}
+
+nav.scrolled{
+    background:rgba(5,5,5,.75);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{
+    font-size:1.4rem;
+    font-family:'Playfair Display',serif;
+    color:var(--white);
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--gold);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:2rem;
+}
+
+.nav-links a{
+    color:var(--soft);
+    font-size:.95rem;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold);
+}
+
+.book-btn{
+    padding:.9rem 1.5rem;
+    border-radius:50px;
+    background:var(--gold);
+    color:#000 !important;
+    font-weight:700;
+}
+
+/* =======================
+HERO
+======================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.3;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to right, rgba(0,0,0,.92), rgba(0,0,0,.4));
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding:0 6%;
+    max-width:900px;
+}
+
+.hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:.7rem 1.2rem;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:50px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,.04);
+    margin-bottom:2rem;
+    color:var(--gold);
+    letter-spacing:1px;
+}
+
+.hero h1{
+    font-size:clamp(3.5rem,8vw,7rem);
+    line-height:.95;
+    margin-bottom:1.5rem;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:700px;
+    color:var(--soft);
+    line-height:1.8;
+    font-size:1.05rem;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:1rem;
+    margin-top:2.5rem;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:1rem 2rem;
+    border-radius:60px;
+    transition:var(--transition);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:#000;
+}
+
+.btn-primary:hover{
+    transform:translateY(-5px);
+}
+
+.btn-glass{
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    color:#fff;
+}
+
+.btn-glass:hover{
+    border-color:var(--gold);
+}
+
+/* =======================
+STATS
+======================= */
+
+.stats{
+    padding:2rem 6%;
+    margin-top:-80px;
+    position:relative;
+    z-index:3;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1.5rem;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:2rem;
+    text-align:center;
+}
+
+.stat-card h2{
+    color:var(--gold);
+    font-size:2.5rem;
+}
+
+.stat-card p{
+    color:var(--soft);
+    margin-top:.5rem;
+}
+
+/* =======================
+SECTION STYLE
+======================= */
+
+section{
+    padding:7rem 6%;
+}
+
+.section-header{
+    margin-bottom:4rem;
+    text-align:center;
+}
+
+.section-header span{
+    color:var(--gold);
+    letter-spacing:3px;
+    font-size:.8rem;
+}
+
+.section-header h2{
+    font-size:clamp(2.5rem,5vw,4rem);
+    margin-top:1rem;
+}
+
+/* =======================
+ABOUT
+======================= */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:4rem;
+    align-items:center;
+}
+
+.ceo-card{
+    position:relative;
+}
+
+.ceo-image-wrap{
+    border-radius:30px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.03);
+}
+
+/* =========================================
+CEO IMAGE AREA
+CHANGE THIS IMAGE ANYTIME
+Image path:
+images/splendof.png
+========================================= */
+
+.ceo-image{
+    width:100%;
+    height:650px;
+    object-fit:cover;
+}
+
+.ceo-badge{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    padding:1rem 1.5rem;
+    border-radius:18px;
+    backdrop-filter:blur(15px);
+    background:rgba(0,0,0,.55);
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.ceo-badge h4{
+    color:var(--gold);
+}
+
+.about-text{
+    color:var(--soft);
+    line-height:1.9;
+}
+
+.about-text h2{
+    font-size:3rem;
+    margin-bottom:1rem;
+    color:#fff;
+}
+
+.about-highlight{
+    color:var(--gold);
+    font-weight:600;
+}
+
+/* =======================
+SERVICES
+======================= */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:2rem;
+}
+
+.service-card{
+    position:relative;
+    height:500px;
+    overflow:hidden;
+    border-radius:28px;
+    cursor:pointer;
+}
+
+.service-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s;
+}
+
+.service-card:hover img{
+    transform:scale(1.1);
+}
+
+.service-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,.95), transparent);
+    display:flex;
+    align-items:flex-end;
+    padding:2rem;
+}
+
+.service-content h3{
+    font-size:2rem;
+    margin-bottom:.5rem;
+}
+
+.service-content p{
+    color:#ddd;
+    margin-bottom:1.2rem;
+}
+
+.service-btn{
+    display:inline-block;
+    padding:.8rem 1.3rem;
+    border-radius:40px;
+    background:var(--gold);
+    color:#000;
+    font-weight:700;
+}
+
+/* =======================
+FEATURE STRIP
+======================= */
+
+.feature-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:2rem;
+}
+
+.feature-card{
+    padding:2rem;
+    border-radius:24px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+}
+
+.feature-card h3{
+    margin:1rem 0;
+}
+
+.feature-card p{
+    color:var(--soft);
+}
+
+/* =======================
+BOOKING CTA
+======================= */
+
+.booking-box{
+    position:relative;
+    overflow:hidden;
+    border-radius:35px;
+    padding:5rem;
+    text-align:center;
+    background:
+    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1600&auto=format&fit=crop') center/cover;
+}
+
+.booking-box h2{
+    font-size:clamp(2rem,5vw,4rem);
+    margin-bottom:1rem;
+}
+
+.booking-box p{
+    color:#ddd;
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* =======================
+FOOTER
+======================= */
+
+footer{
+    padding:5rem 6% 2rem;
+}
+
+.footer-card{
+    padding:4rem;
+    border-radius:35px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:3rem;
+}
+
+.footer-card p{
+    color:var(--soft);
+    line-height:1.8;
+}
+
+.footer-links a{
+    display:block;
+    margin-bottom:1rem;
+    color:var(--soft);
+}
+
+.footer-links a:hover{
+    color:var(--gold);
+}
+
+.socials{
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-top:2rem;
+}
+
+.socials a{
+    padding:.9rem 1.2rem;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.08);
+    color:#fff;
+}
+
+.socials a:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+}
+
+.footer-bottom{
+    margin-top:3rem;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding-top:2rem;
+    text-align:center;
+    color:#888;
+}
+
+/* =======================
+WHATSAPP FLOAT
+======================= */
+
+.wa-float{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    z-index:999;
+}
+
+.wa-float a{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:var(--wa);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 20px 40px rgba(37,211,102,.35);
+    animation:pulse 2s infinite;
+}
+
+.wa-float img{
+    width:32px;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* =======================
+REVEAL
+======================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =======================
+RESPONSIVE
+======================= */
+
+@media(max-width:1000px){
+
+    .about-grid,
+    .feature-strip,
+    .footer-grid,
+    .stats-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .about-grid,
+    .feature-strip,
+    .footer-grid,
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        text-align:center;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+    .booking-box{
+        padding:3rem 1.5rem;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur"></div>
+<div class="grid-overlay"></div>
+
+<!-- WHATSAPP FLOAT -->
+
+<div class="wa-float">
+
+    <a href="https://wa.me/2348140231114" target="_blank">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+
+    </a>
+
+</div>
+
+<!-- NAV -->
+
+<nav id="navbar">
+
+    <a href="#" class="logo">
+        SPLENDOF <span>PHOTOGRAPHY</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+
+        <a href="https://wa.me/2348140231114?text=Hello%20Splendof%20Photography,%20I%20want%20to%20book%20a%20session." class="book-btn" target="_blank">
+            BOOK SESSION
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+    <video autoplay muted loop playsinline class="hero-video">
+
+        <source src="https://cdn.coverr.co/videos/coverr-photographer-working-1567363707738?download=1080p" type="video/mp4">
+
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content reveal">
+
+        <div class="hero-tag">
+
+            ✦ ABUJA'S MODERN VISUAL STORYTELLER
+
+        </div>
+
+        <h1>
+
+            Capturing <span>Emotion</span><br>
+            Beyond The Lens
+
+        </h1>
+
+        <p>
+
+            Cinematic photography crafted with elegance, precision, and timeless storytelling. From weddings and fashion editorials to private events and premium portraits — every frame is designed to feel unforgettable.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#portfolio" class="btn btn-primary">
+
+                Explore Portfolio
+
+            </a>
+
+            <a href="https://wa.me/2348140231114" class="btn btn-glass" target="_blank">
+
+                WhatsApp Directly
+
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stats-grid">
+
+        <div class="stat-card reveal">
+
+            <h2>500+</h2>
+            <p>Sessions Captured</p>
+
+        </div>
+
+        <div class="stat-card reveal">
+
+            <h2>4K</h2>
+            <p>Cinematic Quality</p>
+
+        </div>
+
+        <div class="stat-card reveal">
+
+            <h2>24/7</h2>
+            <p>Client Support</p>
+
+        </div>
+
+        <div class="stat-card reveal">
+
+            <h2>100%</h2>
+            <p>Creative Direction</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-header reveal">
+
+        <span>ABOUT THE CEO</span>
+        <h2>The Mind Behind Splendof</h2>
+
+    </div>
+
+    <div class="about-grid">
+
+        <div class="ceo-card reveal">
+
+            <div class="ceo-image-wrap">
+
+                <!-- =========================================
+                CHANGE ONLY THIS IMAGE FILE WHENEVER NEEDED
+                File location:
+                images/splendof.png
+                ========================================== -->
+
+                <img src="images/splendof.png" alt="CEO Image" class="ceo-image">
+
+            </div>
+
+            <div class="ceo-badge">
+
+                <h4>Barrister Franklin Obiji</h4>
+                <p>Founder & Creative Director</p>
+
+            </div>
+
+        </div>
+
+        <div class="about-text reveal">
+
+            <h2>
+                Law. Precision. Storytelling.
+            </h2>
+
+            <p>
+
+                Splendof Photography is led by <span class="about-highlight">Barrister Franklin Obiji</span>, a graduate of the University of Nigeria, Nsukka (UNN) and a practicing legal professional with a refined artistic vision.
+
+            </p>
+
+            <p style="margin-top:1.5rem;">
+
+                Based in <span class="about-highlight">Gwarinpa, Abuja</span>, Splendof combines cinematic creativity with the discipline of legal precision — creating visual experiences that feel premium, emotional, and timeless.
+
+            </p>
+
+            <p style="margin-top:1.5rem;">
+
+                From luxury weddings and fashion editorials to elite corporate sessions and unforgettable events, every project is approached with intention, professionalism, and world-class creative direction.
+
+            </p>
+
+            <div style="margin-top:2rem;">
+
+                <p>📍 Saraha Home Security Estate, Gwarinpa</p>
+                <p>📸 Strictly By Bookings</p>
+                <p>🎬 Cinematic Editing & Direction</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio">
+
+    <div class="section-header reveal">
+
+        <span>PORTFOLIO</span>
+        <h2>The Experience</h2>
+
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card reveal"
+        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20to%20book%20a%20Wedding%20Session.')">
+
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600&auto=format&fit=crop" alt="Wedding">
+
+            <div class="service-overlay">
+
+                <div class="service-content">
+
+                    <h3>Luxury Weddings</h3>
+
+                    <p>
+                        Emotional storytelling crafted into timeless cinematic memories.
+                    </p>
+
+                    <span class="service-btn">
+                        Book Wedding Session
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="service-card reveal"
+        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20a%20Fashion%20Shoot.')">
+
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1600&auto=format&fit=crop" alt="Fashion">
+
+            <div class="service-overlay">
+
+                <div class="service-content">
+
+                    <h3>Fashion & Editorial</h3>
+
+                    <p>
+                        Premium studio direction for modern brands and personalities.
+                    </p>
+
+                    <span class="service-btn">
+                        Book Fashion Shoot
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="service-card reveal"
+        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20to%20book%20an%20Event%20Coverage.')">
+
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop" alt="Events">
+
+            <div class="service-overlay">
+
+                <div class="service-content">
+
+                    <h3>Events & Lifestyle</h3>
+
+                    <p>
+                        Capturing moments with elegance, energy, and cinematic detail.
+                    </p>
+
+                    <span class="service-btn">
+                        Book Event Coverage
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+    <div class="section-header reveal">
+
+        <span>WHY SPLENDOF</span>
+        <h2>Built For The Modern Era</h2>
+
+    </div>
+
+    <div class="feature-strip">
+
+        <div class="feature-card reveal">
+
+            <h3>Luxury Visual Direction</h3>
+
+            <p>
+                Every shoot is directed with a cinematic approach designed for modern digital storytelling and premium presentation.
+            </p>
+
+        </div>
+
+        <div class="feature-card reveal">
+
+            <h3>Fast Professional Delivery</h3>
+
+            <p>
+                Optimized editing workflow with professional color grading and polished final outputs.
+            </p>
+
+        </div>
+
+        <div class="feature-card reveal">
+
+            <h3>Creative Brand Identity</h3>
+
+            <p>
+                Photography crafted not just to look beautiful — but to elevate your personal and business image.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BOOKING CTA -->
+
+<section>
+
+    <div class="booking-box reveal">
+
+        <h2>
+            Ready To Create Something Timeless?
+        </h2>
+
+        <p>
+
+            Whether it's a wedding, portrait session, fashion campaign, birthday, or private event — Splendof Photography delivers world-class visuals designed to leave lasting impact.
+
+        </p>
+
+        <div class="hero-buttons" style="justify-content:center; margin-top:2rem;">
+
+            <a href="https://wa.me/2348140231114?text=Hello%20Splendof%20Photography,%20I%20want%20to%20book%20a%20session." class="btn btn-primary">
+
+                Book Your Session
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-card">
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h2>
+                    SPLENDOF <span style="color:var(--gold)">PHOTOGRAPHY</span>
+                </h2>
+
+                <p style="margin-top:1.5rem;">
+
+                    Abuja's modern cinematic photography brand focused on premium storytelling, luxury visuals, and unforgettable experiences.
+
+                </p>
+
+                <div class="socials">
+
+                    <a href="https://instagram.com/splendofphotography" target="_blank">
+                        Instagram
+                    </a>
+
+                    <a href="https://instagram.com/weddingsbysplendof" target="_blank">
+                        Weddings
+                    </a>
+
+                    <a href="https://facebook.com/SplendofPhotography" target="_blank">
+                        Facebook
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3 style="margin-bottom:1.5rem;">Navigation</h3>
+
+                <a href="#about">About</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3 style="margin-bottom:1.5rem;">Bookings</h3>
+
+                <a href="#">Weddings</a>
+                <a href="#">Events</a>
+                <a href="#">Fashion</a>
+                <a href="#">Private Sessions</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 Splendof Photography. Designed For The Modern Era.
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+/* =========================
+NAV SCROLL EFFECT
+========================= */
+
+const navbar = document.getElementById('navbar');
+
+window.addEventListener('scroll', () => {
+
+    if(window.scrollY > 50){
+
+        navbar.classList.add('scrolled');
+
+    } else {
+
+        navbar.classList.remove('scrolled');
+
+    }
+
+});
+
+/* =========================
+REVEAL ANIMATION
+========================= */
+
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add('active');
+
+        }
+
+    });
+
+},{
+    threshold:0.1
+});
+
+reveals.forEach(item => {
+
+    observer.observe(item);
+
+});
+
+/* =========================
+PARALLAX HERO
+========================= */
+
+window.addEventListener('scroll', () => {
+
+    const scrolled = window.pageYOffset;
+
+    document.querySelector('.hero-video').style.transform =
+    `translateY(${scrolled * 0.25}px)`;
+
+});
+
+</script>
+
+</body>
+</html>
