@@ -1,1174 +1,1425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-<title>Splendof Photography | Barrister Franklin Obiji</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shammy Autos | Premium Cars · Abuja</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-
-:root{
-
-    --bg:#050505;
-    --bg2:#0f0f12;
-    --glass:rgba(255,255,255,0.06);
-    --border:rgba(255,255,255,0.08);
-
-    --gold:#D4AF37;
-    --gold-light:#f3d98a;
-
-    --white:#ffffff;
-    --soft:#b8b8b8;
-
-    --wa:#25D366;
-
-    --shadow:0 20px 60px rgba(0,0,0,.4);
-
-    --transition:all .4s ease;
-
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:var(--bg);
-    color:var(--white);
-    font-family:'Inter',sans-serif;
-    overflow-x:hidden;
-}
-
-body::-webkit-scrollbar{
-    width:8px;
-}
-
-body::-webkit-scrollbar-thumb{
-    background:var(--gold);
-}
-
-h1,h2,h3,h4{
-    font-family:'Playfair Display',serif;
-}
-
-img{
-    max-width:100%;
-    display:block;
-}
-
-a{
-    text-decoration:none;
-}
-
-/* =======================
-BACKGROUND EFFECTS
-======================= */
-
-.bg-blur{
-    position:fixed;
-    inset:0;
-    z-index:-2;
-    background:
-    radial-gradient(circle at top right, rgba(212,175,55,.15), transparent 25%),
-    radial-gradient(circle at bottom left, rgba(255,255,255,.05), transparent 20%),
-    #050505;
-}
-
-.grid-overlay{
-    position:fixed;
-    inset:0;
-    background-image:
-    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-    background-size:60px 60px;
-    z-index:-1;
-    mask-image:radial-gradient(circle at center, black 40%, transparent 100%);
-}
-
-/* =======================
-NAVIGATION
-======================= */
-
-nav{
-    position:fixed;
-    top:0;
-    width:100%;
-    padding:1.2rem 6%;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    z-index:999;
-    transition:.4s;
-}
-
-nav.scrolled{
-    background:rgba(5,5,5,.75);
-    backdrop-filter:blur(16px);
-    border-bottom:1px solid rgba(255,255,255,.06);
-}
-
-.logo{
-    font-size:1.4rem;
-    font-family:'Playfair Display',serif;
-    color:var(--white);
-    font-weight:700;
-    letter-spacing:2px;
-}
-
-.logo span{
-    color:var(--gold);
-}
-
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:2rem;
-}
-
-.nav-links a{
-    color:var(--soft);
-    font-size:.95rem;
-    transition:.3s;
-}
-
-.nav-links a:hover{
-    color:var(--gold);
-}
-
-.book-btn{
-    padding:.9rem 1.5rem;
-    border-radius:50px;
-    background:var(--gold);
-    color:#000 !important;
-    font-weight:700;
-}
-
-/* =======================
-HERO
-======================= */
-
-.hero{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-}
-
-.hero-video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:.3;
-}
-
-.hero-overlay{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(to right, rgba(0,0,0,.92), rgba(0,0,0,.4));
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-    padding:0 6%;
-    max-width:900px;
-}
-
-.hero-tag{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:.7rem 1.2rem;
-    border:1px solid rgba(255,255,255,.1);
-    border-radius:50px;
-    backdrop-filter:blur(15px);
-    background:rgba(255,255,255,.04);
-    margin-bottom:2rem;
-    color:var(--gold);
-    letter-spacing:1px;
-}
-
-.hero h1{
-    font-size:clamp(3.5rem,8vw,7rem);
-    line-height:.95;
-    margin-bottom:1.5rem;
-}
-
-.hero h1 span{
-    color:var(--gold);
-}
-
-.hero p{
-    max-width:700px;
-    color:var(--soft);
-    line-height:1.8;
-    font-size:1.05rem;
-}
-
-.hero-buttons{
-    display:flex;
-    gap:1rem;
-    margin-top:2.5rem;
-    flex-wrap:wrap;
-}
-
-.btn{
-    padding:1rem 2rem;
-    border-radius:60px;
-    transition:var(--transition);
-    font-weight:600;
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-}
-
-.btn-primary{
-    background:var(--gold);
-    color:#000;
-}
-
-.btn-primary:hover{
-    transform:translateY(-5px);
-}
-
-.btn-glass{
-    border:1px solid rgba(255,255,255,.1);
-    background:rgba(255,255,255,.05);
-    backdrop-filter:blur(10px);
-    color:#fff;
-}
-
-.btn-glass:hover{
-    border-color:var(--gold);
-}
-
-/* =======================
-STATS
-======================= */
-
-.stats{
-    padding:2rem 6%;
-    margin-top:-80px;
-    position:relative;
-    z-index:3;
-}
-
-.stats-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:1.5rem;
-}
-
-.stat-card{
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.08);
-    backdrop-filter:blur(12px);
-    border-radius:25px;
-    padding:2rem;
-    text-align:center;
-}
-
-.stat-card h2{
-    color:var(--gold);
-    font-size:2.5rem;
-}
-
-.stat-card p{
-    color:var(--soft);
-    margin-top:.5rem;
-}
-
-/* =======================
-SECTION STYLE
-======================= */
-
-section{
-    padding:7rem 6%;
-}
-
-.section-header{
-    margin-bottom:4rem;
-    text-align:center;
-}
-
-.section-header span{
-    color:var(--gold);
-    letter-spacing:3px;
-    font-size:.8rem;
-}
-
-.section-header h2{
-    font-size:clamp(2.5rem,5vw,4rem);
-    margin-top:1rem;
-}
-
-/* =======================
-ABOUT
-======================= */
-
-.about-grid{
-    display:grid;
-    grid-template-columns:1fr 1.2fr;
-    gap:4rem;
-    align-items:center;
-}
-
-.ceo-card{
-    position:relative;
-}
-
-.ceo-image-wrap{
-    border-radius:30px;
-    overflow:hidden;
-    border:1px solid rgba(255,255,255,.08);
-    background:rgba(255,255,255,.03);
-}
-
-/* =========================================
-CEO IMAGE AREA
-CHANGE THIS IMAGE ANYTIME
-Image path:
-images/splendof.png
-========================================= */
-
-.ceo-image{
-    width:100%;
-    height:650px;
-    object-fit:cover;
-}
-
-.ceo-badge{
-    position:absolute;
-    bottom:25px;
-    left:25px;
-    padding:1rem 1.5rem;
-    border-radius:18px;
-    backdrop-filter:blur(15px);
-    background:rgba(0,0,0,.55);
-    border:1px solid rgba(255,255,255,.1);
-}
-
-.ceo-badge h4{
-    color:var(--gold);
-}
-
-.about-text{
-    color:var(--soft);
-    line-height:1.9;
-}
-
-.about-text h2{
-    font-size:3rem;
-    margin-bottom:1rem;
-    color:#fff;
-}
-
-.about-highlight{
-    color:var(--gold);
-    font-weight:600;
-}
-
-/* =======================
-SERVICES
-======================= */
-
-.services-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:2rem;
-}
-
-.service-card{
-    position:relative;
-    height:500px;
-    overflow:hidden;
-    border-radius:28px;
-    cursor:pointer;
-}
-
-.service-card img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    transition:1s;
-}
-
-.service-card:hover img{
-    transform:scale(1.1);
-}
-
-.service-overlay{
-    position:absolute;
-    inset:0;
-    background:linear-gradient(to top, rgba(0,0,0,.95), transparent);
-    display:flex;
-    align-items:flex-end;
-    padding:2rem;
-}
-
-.service-content h3{
-    font-size:2rem;
-    margin-bottom:.5rem;
-}
-
-.service-content p{
-    color:#ddd;
-    margin-bottom:1.2rem;
-}
-
-.service-btn{
-    display:inline-block;
-    padding:.8rem 1.3rem;
-    border-radius:40px;
-    background:var(--gold);
-    color:#000;
-    font-weight:700;
-}
-
-/* =======================
-FEATURE STRIP
-======================= */
-
-.feature-strip{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:2rem;
-}
-
-.feature-card{
-    padding:2rem;
-    border-radius:24px;
-    background:rgba(255,255,255,.03);
-    border:1px solid rgba(255,255,255,.06);
-}
-
-.feature-card h3{
-    margin:1rem 0;
-}
-
-.feature-card p{
-    color:var(--soft);
-}
-
-/* =======================
-BOOKING CTA
-======================= */
-
-.booking-box{
-    position:relative;
-    overflow:hidden;
-    border-radius:35px;
-    padding:5rem;
-    text-align:center;
-    background:
-    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.8)),
-    url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1600&auto=format&fit=crop') center/cover;
+/* ============================================================
+   DESIGN SYSTEM — SHAMMY AUTOS
+   Midnight Navy · Electric Blue · White
+============================================================ */
+:root {
+  --brown:      #0F2044;
+  --brown-2:    #162B56;
+  --brown-3:    #1E3668;
+  --brown-dark: #080F1F;
+  --tan:        #3B9EFF;
+  --tan-dim:    rgba(59,158,255,0.12);
+  --tan-line:   rgba(59,158,255,0.25);
+  --cream:      #E8F1FF;
+  --cream-2:    #D0E4FF;
+  --white:      #FFFFFF;
+  --off-white:  #F0F5FF;
+  --grey:       #6A88B0;
+  --grey-lt:    #A8C0DC;
+  --wa:         #25D366;
+  --t:          all 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--brown-dark);
+  color: var(--cream);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+h1,h2,h3,.serif { font-family:'Playfair Display',serif; }
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+.nav {
+  position:fixed; top:0; width:100%; z-index:1000;
+  padding:28px 8%;
+  display:flex; justify-content:space-between; align-items:center;
+  transition: background 0.4s ease, padding 0.4s ease;
+}
+.nav.scrolled {
+  background:rgba(8,15,31,0.97);
+  backdrop-filter:blur(16px);
+  padding:16px 8%;
+  border-bottom:1px solid var(--tan-line);
+}
+.nav-logo {
+  font-family:'Playfair Display',serif;
+  font-size:1.5rem; font-weight:700; letter-spacing:3px;
+  color:var(--white); text-decoration:none;
+}
+.nav-logo span { color:var(--tan); }
+.nav-links { display:flex; align-items:center; gap:34px; }
+.nav-links a {
+  color:var(--grey-lt); text-decoration:none;
+  font-size:0.78rem; font-weight:500; letter-spacing:2px;
+  text-transform:uppercase; transition:color 0.3s;
+}
+.nav-links a:hover { color:var(--tan); }
+.nav-wa {
+  padding:10px 24px;
+  border:1px solid var(--tan);
+  color:var(--tan); text-decoration:none;
+  font-size:0.72rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; border-radius:3px;
+  transition:var(--t);
+}
+.nav-wa:hover { background:var(--tan); color:#080F1F; }
+
+/* Hamburger */
+.hamburger {
+  display:none; flex-direction:column; gap:5px;
+  cursor:pointer; background:none; border:none; padding:4px;
+}
+.hamburger span {
+  display:block; width:22px; height:1.5px;
+  background:var(--cream); transition:var(--t);
+}
+.hamburger.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2){ opacity:0; }
+.hamburger.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display:none; flex-direction:column;
+  position:fixed; inset:0; background:var(--brown-dark);
+  z-index:999; padding:110px 8% 60px; gap:0;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem; font-weight:600; color:var(--cream);
+  text-decoration:none; padding:14px 0;
+  border-bottom:1px solid rgba(196,168,130,0.1);
+  transition:color 0.3s;
+}
+.mobile-menu a:hover { color:var(--tan); }
+.mobile-close {
+  position:absolute; top:28px; right:8%;
+  background:none; border:none; color:var(--cream);
+  font-size:1.6rem; cursor:pointer;
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero {
+  height:100vh; min-height:680px;
+  position:relative;
+  display:flex; align-items:center;
+  padding:0 8%; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=90&w=2070&auto=format&fit=crop') center/cover no-repeat;
+  transform:scale(1.06);
+  transition:transform 9s ease;
+}
+.hero-bg.loaded { transform:scale(1); }
+.hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(105deg, rgba(8,15,31,0.93) 0%, rgba(8,15,31,0.65) 55%, rgba(8,15,31,0.28) 100%);
+}
+.hero-content {
+  position:relative; z-index:2;
+  max-width:640px;
+}
+.hero-eyebrow {
+  font-size:0.68rem; font-weight:600; letter-spacing:5px;
+  text-transform:uppercase; color:var(--tan);
+  margin-bottom:22px; display:block;
+  opacity:0; animation:fadeUp 1s 0.3s forwards;
+}
+.hero h1 {
+  font-size:clamp(2.6rem,6.5vw,4.8rem);
+  font-weight:700; line-height:1.1;
+  letter-spacing:-0.5px; margin-bottom:20px;
+  opacity:0; animation:fadeUp 1s 0.5s forwards;
+}
+.hero h1 em { font-style:italic; color:var(--tan); }
+.hero-sub {
+  color:var(--grey-lt); font-size:1.05rem; font-weight:300;
+  max-width:480px; line-height:1.85; margin-bottom:40px;
+  opacity:0; animation:fadeUp 1s 0.7s forwards;
+}
+.hero-btns {
+  display:flex; gap:14px; flex-wrap:wrap;
+  opacity:0; animation:fadeUp 1s 0.9s forwards;
+}
+.btn-tan {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:15px 32px; background:var(--tan); color:#080F1F;
+  text-decoration:none; font-size:0.78rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; border-radius:3px;
+  transition:var(--t); border:none; cursor:pointer; font-family:'DM Sans',sans-serif;
+}
+.btn-tan:hover { background:#60b3ff; transform:translateY(-3px); box-shadow:0 14px 40px rgba(59,158,255,0.45); }
+.btn-outline {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:15px 32px; border:1px solid rgba(245,239,230,0.35);
+  color:var(--cream); text-decoration:none;
+  font-size:0.78rem; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; border-radius:3px; transition:var(--t);
+}
+.btn-outline:hover { border-color:var(--cream); background:rgba(245,239,230,0.07); transform:translateY(-3px); }
+.btn-call {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:15px 28px; border:1px solid rgba(245,239,230,0.15);
+  color:var(--grey-lt); text-decoration:none;
+  font-size:0.78rem; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; border-radius:3px; transition:var(--t);
+}
+.btn-call:hover { border-color:var(--tan); color:var(--tan); }
+
+/* Hero scroll indicator */
+.hero-scroll {
+  position:absolute; bottom:36px; left:8%;
+  display:flex; align-items:center; gap:14px;
+  color:var(--grey); font-size:0.62rem; letter-spacing:3px; text-transform:uppercase;
+  z-index:2; opacity:0; animation:fadeUp 1s 1.2s forwards;
+}
+.scroll-line { width:50px; height:1px; background:linear-gradient(to right, var(--tan), transparent); }
+
+/* ============================================================
+   STATS BAR
+============================================================ */
+.stats-bar {
+  background:#0F2044;
+  border-top:1px solid var(--tan-line);
+  border-bottom:1px solid var(--tan-line);
+  padding:36px 8%;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+}
+.stat { text-align:center; }
+.stat-num {
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem; font-weight:700; color:var(--tan); line-height:1;
+}
+.stat-lbl {
+  font-size:0.68rem; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--grey-lt); margin-top:6px;
+}
+
+/* ============================================================
+   SHARED SECTION UTILITIES
+============================================================ */
+.section { padding:110px 8%; }
+.eyebrow {
+  display:inline-block; font-size:0.66rem; font-weight:600;
+  letter-spacing:4px; text-transform:uppercase; color:var(--tan); margin-bottom:14px;
+}
+.sec-hd { margin-bottom:60px; }
+.sec-hd.center { text-align:center; }
+.sec-hd h2 { font-size:clamp(1.9rem,4vw,3rem); font-weight:600; letter-spacing:-0.4px; line-height:1.2; }
+.sec-hd p { color:var(--grey-lt); margin-top:12px; font-size:0.93rem; line-height:1.85; }
+.sec-hd.center p { max-width:520px; margin:12px auto 0; }
+
+/* ============================================================
+   CATEGORIES (QUICK BROWSE)
+============================================================ */
+.categories-section { background:var(--brown-dark); padding:0 8% 100px; }
+.cat-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:3px;
+}
+.cat-card {
+  position:relative; height:220px; overflow:hidden;
+  cursor:pointer; text-decoration:none; display:block;
+}
+.cat-card img {
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 0.7s cubic-bezier(0.165,0.84,0.44,1);
+}
+.cat-card:hover img { transform:scale(1.07); }
+.cat-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(8,15,31,0.88) 0%, rgba(8,15,31,0.1) 60%, transparent 100%);
+  transition:var(--t);
+}
+.cat-card:hover .cat-overlay { background:linear-gradient(to top, rgba(8,15,31,0.94) 0%, rgba(8,15,31,0.3) 60%, rgba(8,15,31,0.1) 100%); }
+.cat-label {
+  position:absolute; bottom:20px; left:22px;
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem; font-weight:600; color:var(--white);
+  transition:var(--t);
+}
+.cat-tag {
+  position:absolute; top:16px; left:16px;
+  background:var(--tan); color:#080F1F;
+  font-size:0.6rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; padding:4px 10px; border-radius:2px;
+}
+.cat-cta {
+  position:absolute; bottom:20px; right:20px;
+  font-size:0.65rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; color:var(--tan);
+  opacity:0; transform:translateX(8px); transition:var(--t);
+}
+.cat-card:hover .cat-cta { opacity:1; transform:translateX(0); }
+
+/* ============================================================
+   FEATURED VEHICLES
+============================================================ */
+.vehicles-section { background:#0F2044; }
+.vehicles-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+}
+.veh-card {
+  background:var(--brown-2); border-radius:18px; overflow:hidden;
+  border:1px solid rgba(196,168,130,0.08);
+  cursor:pointer; transition:var(--t);
+}
+.veh-card:hover {
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(196,168,130,0.2);
+}
+.veh-img-wrap { position:relative; overflow:hidden; height:220px; }
+.veh-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.7s cubic-bezier(0.165,0.84,0.44,1); }
+.veh-card:hover .veh-img { transform:scale(1.05); }
+.veh-badge {
+  position:absolute; top:16px; left:16px;
+  background:var(--tan); color:#080F1F;
+  font-size:0.6rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; padding:5px 12px; border-radius:2px;
+}
+.veh-body { padding:24px; }
+.veh-price {
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem; font-weight:700; color:var(--tan);
+  line-height:1; margin-bottom:8px;
+}
+.veh-name { font-size:1rem; font-weight:600; color:var(--cream); margin-bottom:5px; }
+.veh-spec { font-size:0.78rem; color:var(--grey-lt); margin-bottom:18px; }
+.veh-location { font-size:0.75rem; color:var(--grey-lt); display:flex; align-items:center; gap:5px; margin-bottom:18px; }
+.veh-cta {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; background:var(--brown-3);
+  border-radius:9px; border:1px solid rgba(196,168,130,0.08);
+  text-decoration:none; transition:var(--t);
+}
+.veh-cta:hover { background:var(--tan); border-color:var(--tan); }
+.veh-cta span { font-size:0.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--cream); transition:color 0.3s; }
+.veh-cta:hover span { color:#080F1F; }
+.veh-cta svg { width:16px; height:16px; fill:var(--tan); transition:fill 0.3s, transform 0.3s; }
+.veh-cta:hover svg { fill:#080F1F; transform:translateX(4px); }
+
+/* ============================================================
+   SERVICES
+============================================================ */
+.services-section {
+  background:var(--off-white); color:#080F1F;
+  border-radius:60px 60px 0 0; position:relative; z-index:10;
+}
+.services-section .eyebrow { color:#1a7ad4; }
+.services-section .sec-hd h2 { color:#080F1F; }
+.services-section .sec-hd p { color:#4a6a9a; }
+.svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.svc-card {
+  background:var(--white); border-radius:18px; overflow:hidden;
+  border:1px solid rgba(15,32,68,0.15); cursor:pointer;
+  transition:var(--t); box-shadow:0 4px 20px rgba(59,158,255,0.06);
+}
+.svc-card:hover { transform:translateY(-5px); box-shadow:0 20px 50px rgba(15,32,68,0.2); }
+.svc-head {
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:26px 26px 22px;
+}
+.svc-icon {
+  width:44px; height:44px; border-radius:11px;
+  background:rgba(196,168,130,0.15);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; margin-bottom:14px;
+}
+.svc-title { font-size:0.97rem; font-weight:700; color:#080F1F; }
+.svc-sub { font-size:0.78rem; color:#6A88B0; margin-top:3px; }
+.svc-toggle {
+  width:28px; height:28px; border-radius:50%;
+  background:var(--cream-2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:#6A88B0; flex-shrink:0;
+  transition:var(--t); align-self:flex-start;
+}
+.svc-card.active .svc-toggle { background:var(--tan); color:#080F1F; transform:rotate(45deg); }
+.svc-card.active { border-bottom:4px solid var(--tan); }
+.svc-body { max-height:0; overflow:hidden; opacity:0; transition:max-height 0.6s ease, opacity 0.4s ease; }
+.svc-card.active .svc-body { max-height:500px; opacity:1; }
+.svc-inner { padding:0 26px 26px; }
+.svc-inner p { font-size:0.86rem; color:#4a6a9a; line-height:1.8; margin-bottom:12px; }
+.svc-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.svc-list li {
+  font-size:0.83rem; color:#1a7ad4; font-weight:500;
+  display:flex; align-items:center; gap:9px;
+}
+.svc-list li::before { content:''; width:4px; height:4px; background:var(--tan); border-radius:50%; flex-shrink:0; }
+.svc-wa {
+  display:inline-flex; align-items:center; gap:8px;
+  margin-top:16px; padding:11px 20px; background:var(--brown-dark);
+  color:var(--cream); text-decoration:none; border-radius:7px;
+  font-size:0.74rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; transition:var(--t);
+}
+.svc-wa:hover { background:var(--tan); color:#080F1F; }
+
+/* Booking Section */
+.booking-section { background:var(--off-white); padding:0 8% 110px; }
+.booking-card {
+  background:var(--white); border-radius:28px;
+  padding:50px; max-width:820px; margin:0 auto;
+  box-shadow:0 10px 50px rgba(15,32,68,0.15);
+}
+.booking-card h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:#080F1F; margin-bottom:8px; }
+.booking-card > p { color:#4a6a9a; font-size:0.88rem; margin-bottom:36px; }
+.bf-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.bf-group { display:flex; flex-direction:column; gap:7px; }
+.bf-group label { font-size:0.68rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#6A88B0; }
+.bf-group input, .bf-group select {
+  width:100%; padding:14px 16px;
+  border:1.5px solid #c8d8f0; border-radius:10px;
+  font-family:'DM Sans',sans-serif; font-size:0.88rem;
+  color:#080F1F; background:#f0f5ff; outline:none; transition:0.3s;
+}
+.bf-group input:focus, .bf-group select:focus { border-color:var(--tan); background:var(--white); }
+.bf-submit {
+  width:100%; padding:16px; background:var(--tan); color:#080F1F;
+  border:none; border-radius:10px; font-family:'DM Sans',sans-serif;
+  font-size:0.82rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; cursor:pointer; transition:var(--t); margin-top:8px;
+}
+.bf-submit:hover { background:#60b3ff; transform:translateY(-2px); }
+.bf-success {
+  display:none; text-align:center; padding:20px;
+  background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.25);
+  border-radius:10px; color:#1ebe5a; font-weight:600; margin-top:14px; font-size:0.88rem;
+}
+
+/* ============================================================
+   TRUST
+============================================================ */
+.trust-section { background:#0F2044; }
+.trust-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1100px; margin:0 auto; }
+.trust-left h2 { font-size:clamp(2rem,4vw,3rem); font-weight:600; line-height:1.2; margin-bottom:18px; }
+.trust-left h2 em { font-style:italic; color:var(--tan); }
+.trust-left p { color:var(--grey-lt); font-size:0.93rem; line-height:1.9; }
+.trust-points { display:flex; flex-direction:column; gap:18px; }
+.trust-pt {
+  display:flex; gap:16px; align-items:flex-start;
+  padding:20px 22px;
+  background:rgba(196,168,130,0.06);
+  border:1px solid rgba(196,168,130,0.08);
+  border-left:3px solid var(--tan);
+  border-radius:0 12px 12px 0;
+  transition:var(--t);
+}
+.trust-pt:hover { background:rgba(196,168,130,0.1); }
+.tp-icon { font-size:1.15rem; margin-top:1px; flex-shrink:0; }
+.tp-title { font-size:0.86rem; font-weight:700; margin-bottom:3px; color:var(--cream); }
+.tp-desc { font-size:0.8rem; color:var(--grey-lt); line-height:1.6; }
+
+/* ============================================================
+   WHY SHAMMY AUTOS
+============================================================ */
+.why-section { background:var(--brown-dark); }
+.why-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2px; margin-top:56px;
+}
+.why-block {
+  padding:46px 30px; background:#0F2044;
+  border:1px solid rgba(196,168,130,0.06);
+  text-align:center; transition:var(--t);
+}
+.why-block:hover {
+  background:rgba(196,168,130,0.08);
+  border-color:rgba(196,168,130,0.22); transform:translateY(-4px);
+}
+.why-num {
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem; font-weight:700;
+  color:rgba(196,168,130,0.2); line-height:1; margin-bottom:14px;
+}
+.why-title { font-size:0.95rem; font-weight:700; margin-bottom:9px; color:var(--cream); }
+.why-desc { font-size:0.8rem; color:var(--grey-lt); line-height:1.7; }
+
+/* ============================================================
+   ABOUT
+============================================================ */
+.about-section {
+  background:var(--off-white); color:#080F1F;
+  border-radius:60px 60px 0 0; position:relative; z-index:10;
+}
+.about-section .eyebrow { color:#1a7ad4; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-img-wrap { position:relative; }
+.about-img { width:100%; height:500px; object-fit:cover; border-radius:18px; display:block; }
+.about-badge {
+  position:absolute; bottom:-22px; right:-22px;
+  background:var(--tan); color:#080F1F;
+  padding:20px 26px; border-radius:12px;
+  font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:700;
+  line-height:1.1; box-shadow:0 20px 50px rgba(59,158,255,0.3);
+}
+.about-badge span {
+  display:block; font-family:'DM Sans',sans-serif;
+  font-size:0.66rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; margin-top:4px; opacity:0.65;
+}
+.about-expanded { max-height:0; overflow:hidden; opacity:0; transition:max-height 0.7s ease, opacity 0.5s ease; }
+.about-expanded.open { max-height:600px; opacity:1; }
+.about-btn {
+  display:inline-flex; align-items:center; gap:8px;
+  background:none; border:1px solid rgba(59,158,255,0.25);
+  color:#1a7ad4; font-family:'DM Sans',sans-serif;
+  font-size:0.76rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; padding:12px 22px;
+  border-radius:50px; cursor:pointer; transition:var(--t); margin-top:14px;
+}
+.about-btn:hover { border-color:var(--tan); color:#1a7ad4; }
+.about-btn .arr { transition:transform 0.4s; }
+.about-btn.open .arr { transform:rotate(180deg); }
+
+/* ============================================================
+   CONTACT
+============================================================ */
+.contact-section { background:var(--brown-dark); }
+.contact-wrap {
+  display:grid; grid-template-columns:1fr 380px; gap:28px; align-items:start;
+}
+.contact-form-card {
+  background:#0F2044; border-radius:24px; padding:50px;
+  border:1px solid rgba(196,168,130,0.08);
+}
+.contact-form-card h2 { font-size:clamp(1.7rem,3.5vw,2.4rem); margin-bottom:8px; color:var(--cream); }
+.contact-form-card > p { color:var(--grey-lt); font-size:0.88rem; margin-bottom:32px; }
+.cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:40px; }
+.btn-wa-g {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:14px 28px; background:var(--wa); color:var(--white);
+  text-decoration:none; border-radius:6px;
+  font-size:0.76rem; font-weight:700; letter-spacing:1.5px;
+  text-transform:uppercase; transition:var(--t);
+}
+.btn-wa-g:hover { background:#1ebe5a; transform:translateY(-2px); box-shadow:0 10px 30px rgba(37,211,102,0.3); }
+.btn-call-dark {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:14px 26px; border:1px solid rgba(196,168,130,0.2);
+  color:var(--cream); text-decoration:none; border-radius:6px;
+  font-size:0.76rem; font-weight:600; letter-spacing:1.5px;
+  text-transform:uppercase; transition:var(--t);
+}
+.btn-call-dark:hover { border-color:var(--tan); color:var(--tan); }
+.cf-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.cf-group { margin-bottom:14px; }
+.cf-group label {
+  display:block; font-size:0.68rem; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; color:var(--grey-lt); margin-bottom:7px;
+}
+.cf-group input, .cf-group select, .cf-group textarea {
+  width:100%; padding:13px 16px;
+  background:rgba(196,168,130,0.07);
+  border:1px solid rgba(196,168,130,0.12); border-radius:9px;
+  color:var(--cream); font-family:'DM Sans',sans-serif; font-size:0.87rem;
+  outline:none; transition:0.3s;
+}
+.cf-group input::placeholder, .cf-group textarea::placeholder { color:#4a6a9a; }
+.cf-group select option { background:#0F2044; color:var(--cream); }
+.cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus { border-color:var(--tan); background:rgba(196,168,130,0.1); }
+.cf-group textarea { resize:vertical; min-height:110px; }
+.cf-submit {
+  width:100%; padding:15px; background:var(--tan); color:#080F1F;
+  border:none; border-radius:9px; font-family:'DM Sans',sans-serif;
+  font-size:0.8rem; font-weight:700; letter-spacing:2px;
+  text-transform:uppercase; cursor:pointer; transition:var(--t); margin-top:4px;
+}
+.cf-submit:hover { background:#60b3ff; transform:translateY(-2px); }
+.cf-success {
+  display:none; text-align:center; padding:20px;
+  background:rgba(37,211,102,0.07); border:1px solid rgba(37,211,102,0.2);
+  border-radius:9px; color:#1ebe5a; font-weight:600; margin-top:12px; font-size:0.86rem;
+}
+
+/* Info panel */
+.contact-info-panel { display:flex; flex-direction:column; gap:16px; }
+.info-card {
+  background:#0F2044; border-radius:18px; padding:24px 26px;
+  border:1px solid rgba(196,168,130,0.08);
+}
+.info-label {
+  font-size:0.64rem; font-weight:700; letter-spacing:3px;
+  text-transform:uppercase; color:var(--grey-lt); margin-bottom:7px;
+}
+.info-card a, .info-card p {
+  color:var(--cream); font-weight:700; font-size:0.92rem;
+  text-decoration:none; display:flex; align-items:center; gap:10px;
+}
+.info-card a:hover { color:var(--tan); }
+.info-ico {
+  width:34px; height:34px; border-radius:9px;
+  background:var(--tan-dim); display:flex; align-items:center; justify-content:center;
+  font-size:0.95rem; flex-shrink:0;
+}
+.social-card { background:#0F2044; border-radius:18px; padding:24px 26px; border:1px solid rgba(196,168,130,0.08); }
+.social-card h4 { font-size:0.64rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--grey-lt); margin-bottom:16px; }
+.soc-row { display:flex; gap:10px; }
+.soc-btn {
+  width:44px; height:44px; border-radius:11px;
+  background:rgba(196,168,130,0.07);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; transition:var(--t);
+  border:1px solid rgba(196,168,130,0.1);
+}
+.soc-btn:hover { background:var(--tan); transform:translateY(-4px); border-color:var(--tan); }
+.soc-btn svg { width:18px; height:18px; }
+.soc-btn:hover svg { fill:#080F1F !important; stroke:var(--brown-dark) !important; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer {
+  background:var(--brown-dark);
+  border-top:1px solid var(--tan-line);
+  padding:80px 8% 40px;
+}
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:50px; margin-bottom:56px; }
+.footer-logo-txt {
+  font-family:'Playfair Display',serif;
+  font-size:1.7rem; font-weight:700; letter-spacing:3px; margin-bottom:14px;
+  color:var(--cream);
+}
+.footer-logo-txt span { color:var(--tan); }
+.footer-brand p { color:var(--grey-lt); font-size:0.83rem; line-height:1.85; max-width:270px; margin-bottom:22px; }
+.footer-soc { display:flex; gap:9px; }
+.fsoc {
+  width:36px; height:36px; border-radius:8px;
+  background:rgba(196,168,130,0.07);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; transition:var(--t);
+}
+.fsoc:hover { background:var(--tan); transform:translateY(-3px); }
+.fsoc svg { width:15px; height:15px; }
+.fsoc:hover svg { fill:#080F1F !important; stroke:var(--brown-dark) !important; }
+.footer-col h4 {
+  font-size:0.65rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--tan); margin-bottom:18px;
+}
+.footer-col a { display:block; color:var(--grey-lt); text-decoration:none; font-size:0.83rem; margin-bottom:11px; transition:0.3s; }
+.footer-col a:hover { color:var(--cream); }
+.footer-col p { color:var(--grey-lt); font-size:0.83rem; margin-bottom:8px; }
+.footer-bottom {
+  border-top:1px solid rgba(196,168,130,0.07); padding-top:26px;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:0.7rem; color:#2a4a7a; letter-spacing:2px; }
+
+/* ============================================================
+   FLOATING WHATSAPP
+============================================================ */
+.wa-float { position:fixed; bottom:28px; right:28px; z-index:9999; }
+.wa-float a {
+  display:flex; align-items:center; justify-content:center;
+  width:58px; height:58px; background:var(--wa);
+  border-radius:50%; text-decoration:none;
+  box-shadow:0 8px 32px rgba(37,211,102,0.45);
+  transition:var(--t); animation:waPulse 2.5s infinite;
+}
+.wa-float a:hover { transform:scale(1.1); box-shadow:0 14px 44px rgba(37,211,102,0.55); animation:none; }
+.wa-float svg { width:26px; height:26px; fill:white; }
+@keyframes waPulse {
+  0%,100% { box-shadow:0 8px 32px rgba(37,211,102,0.45); }
+  50% { box-shadow:0 8px 48px rgba(37,211,102,0.7); }
+}
+
+/* ============================================================
+   ANIMATIONS
+============================================================ */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.rd1 { transition-delay:0.1s; }
+.rd2 { transition-delay:0.2s; }
+.rd3 { transition-delay:0.3s; }
+.rd4 { transition-delay:0.4s; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1100px){
+  .vehicles-grid { grid-template-columns:1fr 1fr; }
+  .why-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-top { grid-template-columns:1fr 1fr; gap:36px; }
+  .contact-wrap { grid-template-columns:1fr; }
+}
+@media(max-width:900px){
+  .cat-grid { grid-template-columns:1fr 1fr; }
+  .trust-grid { grid-template-columns:1fr; gap:48px; }
+  .about-grid { grid-template-columns:1fr; }
+  .about-img-wrap { display:none; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); }
 }
-
-.booking-box h2{
-    font-size:clamp(2rem,5vw,4rem);
-    margin-bottom:1rem;
-}
-
-.booking-box p{
-    color:#ddd;
-    max-width:700px;
-    margin:auto;
-    line-height:1.8;
-}
-
-/* =======================
-FOOTER
-======================= */
-
-footer{
-    padding:5rem 6% 2rem;
-}
-
-.footer-card{
-    padding:4rem;
-    border-radius:35px;
-    background:rgba(255,255,255,.04);
-    border:1px solid rgba(255,255,255,.08);
-    backdrop-filter:blur(20px);
-}
-
-.footer-grid{
-    display:grid;
-    grid-template-columns:2fr 1fr 1fr;
-    gap:3rem;
-}
-
-.footer-card p{
-    color:var(--soft);
-    line-height:1.8;
-}
-
-.footer-links a{
-    display:block;
-    margin-bottom:1rem;
-    color:var(--soft);
-}
-
-.footer-links a:hover{
-    color:var(--gold);
-}
-
-.socials{
-    display:flex;
-    gap:1rem;
-    flex-wrap:wrap;
-    margin-top:2rem;
-}
-
-.socials a{
-    padding:.9rem 1.2rem;
-    border-radius:50px;
-    border:1px solid rgba(255,255,255,.08);
-    color:#fff;
-}
-
-.socials a:hover{
-    border-color:var(--gold);
-    color:var(--gold);
-}
-
-.footer-bottom{
-    margin-top:3rem;
-    border-top:1px solid rgba(255,255,255,.08);
-    padding-top:2rem;
-    text-align:center;
-    color:#888;
-}
-
-/* =======================
-WHATSAPP FLOAT
-======================= */
-
-.wa-float{
-    position:fixed;
-    bottom:25px;
-    right:25px;
-    z-index:999;
-}
-
-.wa-float a{
-    width:65px;
-    height:65px;
-    border-radius:50%;
-    background:var(--wa);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    box-shadow:0 20px 40px rgba(37,211,102,.35);
-    animation:pulse 2s infinite;
-}
-
-.wa-float img{
-    width:32px;
-}
-
-@keyframes pulse{
-
-    0%{
-        transform:scale(1);
-    }
-
-    50%{
-        transform:scale(1.08);
-    }
-
-    100%{
-        transform:scale(1);
-    }
-
-}
-
-/* =======================
-REVEAL
-======================= */
-
-.reveal{
-    opacity:0;
-    transform:translateY(50px);
-    transition:1s ease;
-}
-
-.reveal.active{
-    opacity:1;
-    transform:translateY(0);
-}
-
-/* =======================
-RESPONSIVE
-======================= */
-
-@media(max-width:1000px){
-
-    .about-grid,
-    .feature-strip,
-    .footer-grid,
-    .stats-grid{
-        grid-template-columns:1fr 1fr;
-    }
-
-}
-
 @media(max-width:768px){
-
-    .nav-links{
-        display:none;
-    }
-
-    .about-grid,
-    .feature-strip,
-    .footer-grid,
-    .stats-grid{
-        grid-template-columns:1fr;
-    }
-
-    .hero{
-        text-align:center;
-    }
-
-    .hero-buttons{
-        justify-content:center;
-    }
-
-    .booking-box{
-        padding:3rem 1.5rem;
-    }
-
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .section { padding:80px 5%; }
+  .vehicles-grid { grid-template-columns:1fr; }
+  .services-section { border-radius:36px 36px 0 0; }
+  .about-section { border-radius:36px 36px 0 0; }
+  .cf-row { grid-template-columns:1fr; }
+  .contact-form-card { padding:34px 22px; }
+  .footer-top { grid-template-columns:1fr; gap:32px; }
+  .footer-bottom { flex-direction:column; align-items:flex-start; }
+  .why-grid { grid-template-columns:1fr; }
+  .booking-card { padding:34px 22px; }
+  .bf-row { grid-template-columns:1fr; }
+  .categories-section { padding:0 5% 80px; }
 }
-
+@media(max-width:480px){
+  .cat-grid { grid-template-columns:1fr; }
+  .hero-btns { flex-direction:column; align-items:flex-start; }
+  .cta-row { flex-direction:column; }
+  .stats-bar { grid-template-columns:repeat(2,1fr); padding:28px 5%; }
+}
 </style>
 </head>
-
 <body>
 
-<div class="bg-blur"></div>
-<div class="grid-overlay"></div>
-
-<!-- WHATSAPP FLOAT -->
-
-<div class="wa-float">
-
-    <a href="https://wa.me/2348140231114" target="_blank">
-
-        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
-
-    </a>
-
-</div>
-
 <!-- NAV -->
-
-<nav id="navbar">
-
-    <a href="#" class="logo">
-        SPLENDOF <span>PHOTOGRAPHY</span>
-    </a>
-
-    <div class="nav-links">
-
-        <a href="#about">About</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-
-        <a href="https://wa.me/2348140231114?text=Hello%20Splendof%20Photography,%20I%20want%20to%20book%20a%20session." class="book-btn" target="_blank">
-            BOOK SESSION
-        </a>
-
-    </div>
-
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">Shammy<span>.</span>Autos</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#vehicles">Vehicles</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20buying%20a%20premium%20car.%20Please%20share%20available%20options." target="_blank" class="nav-wa">WhatsApp</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#" onclick="toggleMenu()">Home</a>
+  <a href="#vehicles" onclick="toggleMenu()">Vehicles</a>
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
 <!-- HERO -->
-
-<header class="hero">
-
-    <video autoplay muted loop playsinline class="hero-video">
-
-        <source src="https://cdn.coverr.co/videos/coverr-photographer-working-1567363707738?download=1080p" type="video/mp4">
-
-    </video>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content reveal">
-
-        <div class="hero-tag">
-
-            ✦ ABUJA'S MODERN VISUAL STORYTELLER
-
-        </div>
-
-        <h1>
-
-            Capturing <span>Emotion</span><br>
-            Beyond The Lens
-
-        </h1>
-
-        <p>
-
-            Cinematic photography crafted with elegance, precision, and timeless storytelling. From weddings and fashion editorials to private events and premium portraits — every frame is designed to feel unforgettable.
-
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#portfolio" class="btn btn-primary">
-
-                Explore Portfolio
-
-            </a>
-
-            <a href="https://wa.me/2348140231114" class="btn btn-glass" target="_blank">
-
-                WhatsApp Directly
-
-            </a>
-
-        </div>
-
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Premium Automobiles · Abuja</span>
+    <h1>Drive <em>Excellence.</em><br>Own Presence.</h1>
+    <p class="hero-sub">Premium cars, verified deals, and seamless acquisition — tailored for individuals who value performance and class.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20buying%20a%20premium%20car.%20Please%20share%20available%20options." target="_blank" class="btn-tan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="#vehicles" class="btn-outline">Browse Vehicles</a>
+      <a href="tel:+2340000000000" class="btn-call">📞 Call Now</a>
     </div>
-
-</header>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
 
 <!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat"><div class="stat-num">200+</div><div class="stat-lbl">Cars Sold</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">Verified Stock</div></div>
+  <div class="stat"><div class="stat-num">5★</div><div class="stat-lbl">Client Rating</div></div>
+  <div class="stat"><div class="stat-num">Abuja</div><div class="stat-lbl">Based & Trusted</div></div>
+</div>
 
-<section class="stats">
+<!-- CATEGORIES -->
+<div class="categories-section">
+  <div class="cat-grid reveal">
+    <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20Brand%20New%20Cars.%20Please%20share%20available%20options." target="_blank" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop" alt="New Cars" loading="lazy">
+      <div class="cat-overlay"></div>
+      <span class="cat-tag">Available</span>
+      <span class="cat-label">Brand New Cars</span>
+      <span class="cat-cta">Enquire →</span>
+    </a>
+    <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20Direct%20Belgium%20cars.%20Please%20share%20available%20options." target="_blank" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1549924231-f129b911e442?q=80&w=1000&auto=format&fit=crop" alt="Direct Belgium" loading="lazy">
+      <div class="cat-overlay"></div>
+      <span class="cat-tag">Premium</span>
+      <span class="cat-label">Direct Belgium</span>
+      <span class="cat-cta">Enquire →</span>
+    </a>
+    <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20Nigerian%20Used%20cars.%20Please%20share%20available%20options." target="_blank" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?q=80&w=1000&auto=format&fit=crop" alt="Nigerian Used" loading="lazy">
+      <div class="cat-overlay"></div>
+      <span class="cat-tag">Trusted</span>
+      <span class="cat-label">Nigerian Used</span>
+      <span class="cat-cta">Enquire →</span>
+    </a>
+    <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20a%20Car%20Swap.%20Please%20advise%20on%20how%20it%20works." target="_blank" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1000&auto=format&fit=crop" alt="Swap Cars" loading="lazy">
+      <div class="cat-overlay"></div>
+      <span class="cat-tag">Flexible</span>
+      <span class="cat-label">Swap Cars</span>
+      <span class="cat-cta">Enquire →</span>
+    </a>
+  </div>
+</div>
 
-    <div class="stats-grid">
+<!-- FEATURED VEHICLES -->
+<section id="vehicles" class="section vehicles-section">
+  <div class="sec-hd center reveal">
+    <span class="eyebrow">Featured Listings</span>
+    <h2>Vehicles We're Proud to Present</h2>
+    <p>Every car is personally inspected and verified before we list it. No guesswork. No risk.</p>
+  </div>
+  <div class="vehicles-grid">
 
-        <div class="stat-card reveal">
-
-            <h2>500+</h2>
-            <p>Sessions Captured</p>
-
-        </div>
-
-        <div class="stat-card reveal">
-
-            <h2>4K</h2>
-            <p>Cinematic Quality</p>
-
-        </div>
-
-        <div class="stat-card reveal">
-
-            <h2>24/7</h2>
-            <p>Client Support</p>
-
-        </div>
-
-        <div class="stat-card reveal">
-
-            <h2>100%</h2>
-            <p>Creative Direction</p>
-
-        </div>
-
+    <div class="veh-card reveal" onclick="carMsg('Mercedes-Benz GLE 450')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=900&auto=format&fit=crop" alt="Mercedes GLE" loading="lazy">
+        <div class="veh-badge">For Sale</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦95M</div>
+        <div class="veh-name">Mercedes-Benz GLE 450</div>
+        <div class="veh-spec">2022 · Automatic · Low Mileage · AWD</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
 
+    <div class="veh-card reveal rd1" onclick="carMsg('Lexus RX 350')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1580274455191-1c62238fa333?q=80&w=900&auto=format&fit=crop" alt="Lexus RX" loading="lazy">
+        <div class="veh-badge">For Sale</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦48M</div>
+        <div class="veh-name">Lexus RX 350</div>
+        <div class="veh-spec">2021 · Automatic · Excellent Condition</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="veh-card reveal rd2" onclick="carMsg('Toyota Land Cruiser')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=900&auto=format&fit=crop" alt="Land Cruiser" loading="lazy">
+        <div class="veh-badge">For Sale</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦120M</div>
+        <div class="veh-name">Toyota Land Cruiser</div>
+        <div class="veh-spec">2023 · Automatic · Full Option</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="veh-card reveal" onclick="carMsg('BMW X5')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=900&auto=format&fit=crop" alt="BMW X5" loading="lazy">
+        <div class="veh-badge">Direct Belgium</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦72M</div>
+        <div class="veh-name">BMW X5 xDrive</div>
+        <div class="veh-spec">2022 · Automatic · Direct Belgium</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="veh-card reveal rd1" onclick="carMsg('Porsche Cayenne')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=900&auto=format&fit=crop" alt="Porsche Cayenne" loading="lazy">
+        <div class="veh-badge">Premium</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦145M</div>
+        <div class="veh-name">Porsche Cayenne</div>
+        <div class="veh-spec">2023 · Automatic · Sport Package</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="veh-card reveal rd2" onclick="carMsg('Range Rover Sport')">
+      <div class="veh-img-wrap">
+        <img class="veh-img" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?q=80&w=900&auto=format&fit=crop" alt="Range Rover" loading="lazy">
+        <div class="veh-badge">Premium</div>
+      </div>
+      <div class="veh-body">
+        <div class="veh-price">₦110M</div>
+        <div class="veh-name">Range Rover Sport</div>
+        <div class="veh-spec">2022 · Automatic · Full Option</div>
+        <div class="veh-location">📍 Abuja, Nigeria</div>
+        <a class="veh-cta">
+          <span>Request Full Details</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section services-section">
+  <div class="sec-hd center reveal">
+    <span class="eyebrow">What We Offer</span>
+    <h2>Full-Service Auto Solutions</h2>
+    <p>From acquisition to after-sales, Shammy Autos handles every aspect of your car journey.</p>
+  </div>
+  <div class="svc-grid">
+
+    <div class="svc-card reveal" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">🚗</div>
+          <div class="svc-title">Car Sales</div>
+          <div class="svc-sub">New, Belgium & Nigerian used</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>We deal in brand new vehicles, Direct Belgium imports, and thoroughly inspected Nigerian-used cars.</p>
+          <ul class="svc-list">
+            <li>Brand new cars</li>
+            <li>Direct Belgium imports</li>
+            <li>Verified Nigerian-used vehicles</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20buying%20a%20car.%20Please%20share%20available%20options." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal rd1" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">🔍</div>
+          <div class="svc-title">Car Sourcing</div>
+          <div class="svc-sub">We find your dream car</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>Can't find the exact car you want? Tell us your spec and we'll source it — locally or from abroad.</p>
+          <ul class="svc-list">
+            <li>Custom vehicle sourcing</li>
+            <li>International procurement</li>
+            <li>Budget-matched options</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%20need%20help%20sourcing%20a%20specific%20car.%20Please%20assist." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal rd2" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">📄</div>
+          <div class="svc-title">Documentation & Registration</div>
+          <div class="svc-sub">Hassle-free paperwork</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>We handle all the bureaucracy so you don't have to. Clean transfers. Official documents.</p>
+          <ul class="svc-list">
+            <li>Plate number processing</li>
+            <li>Ownership transfer</li>
+            <li>Change of ownership documentation</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%20need%20help%20with%20car%20documentation%20and%20registration.%20Please%20advise." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">🛠️</div>
+          <div class="svc-title">After-Sales Support</div>
+          <div class="svc-sub">We stay with you</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>Your relationship with Shammy Autos doesn't end at purchase. We provide ongoing support for all our clients.</p>
+          <ul class="svc-list">
+            <li>Maintenance guidance</li>
+            <li>Trusted service connections</li>
+            <li>Technical advice</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%20need%20after-sales%20support%20for%20my%20vehicle.%20Please%20help." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal rd1" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">💼</div>
+          <div class="svc-title">Fleet & Corporate Deals</div>
+          <div class="svc-sub">Bulk supply & partnerships</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>Supplying multiple vehicles for your organisation? We offer structured fleet packages and corporate pricing.</p>
+          <ul class="svc-list">
+            <li>Bulk vehicle supply</li>
+            <li>Corporate discount pricing</li>
+            <li>Business partnership arrangements</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20a%20fleet%20or%20corporate%20vehicle%20deal%20for%20my%20organisation." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card reveal rd2" onclick="toggleSvc(this)">
+      <div class="svc-head">
+        <div>
+          <div class="svc-icon">🔄</div>
+          <div class="svc-title">Car Swap</div>
+          <div class="svc-sub">Trade your old for new</div>
+        </div>
+        <div class="svc-toggle">+</div>
+      </div>
+      <div class="svc-body">
+        <div class="svc-inner">
+          <p>Want to trade in your current vehicle for an upgrade? Shammy Autos facilitates seamless car swap deals.</p>
+          <ul class="svc-list">
+            <li>Fair trade-in valuation</li>
+            <li>Top-up or swap deals</li>
+            <li>Transparent and fast process</li>
+          </ul>
+          <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99m%20interested%20in%20swapping%20my%20current%20car%20for%20a%20new%20one.%20Please%20advise." target="_blank" class="svc-wa">Enquire Now →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RIDE BOOKING -->
+<div class="booking-section">
+  <div class="booking-card reveal">
+    <h3>Book a Ride Service</h3>
+    <p>Airport pickups, corporate travel, events, and hourly bookings — fill in your details below.</p>
+    <div class="bf-row">
+      <div class="bf-group">
+        <label>Type of Service</label>
+        <select id="bService">
+          <option value="" disabled selected>Choose service</option>
+          <option>Airport Pickup</option>
+          <option>Corporate Travel</option>
+          <option>Events</option>
+          <option>Hourly Booking</option>
+        </select>
+      </div>
+      <div class="bf-group">
+        <label>Type of Car</label>
+        <select id="bCar">
+          <option value="" disabled selected>Select car</option>
+          <option>Sedan</option>
+          <option>SUV</option>
+          <option>Luxury</option>
+          <option>Van / Bus</option>
+        </select>
+      </div>
+    </div>
+    <div class="bf-row">
+      <div class="bf-group">
+        <label>Pickup Location</label>
+        <input type="text" id="bFrom" placeholder="e.g. Gwarinpa, Abuja">
+      </div>
+      <div class="bf-group">
+        <label>Destination</label>
+        <input type="text" id="bTo" placeholder="e.g. Airport, CBD">
+      </div>
+    </div>
+    <div class="bf-row">
+      <div class="bf-group">
+        <label>Date</label>
+        <input type="date" id="bDate">
+      </div>
+      <div class="bf-group">
+        <label>Time</label>
+        <input type="time" id="bTime">
+      </div>
+    </div>
+    <button class="bf-submit" onclick="sendBooking()">Send Booking via WhatsApp →</button>
+    <div class="bf-success" id="bSuccess">✓ Redirecting to WhatsApp with your booking details...</div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<section class="section trust-section">
+  <div class="trust-grid">
+    <div class="trust-left reveal">
+      <span class="eyebrow">Our Promise</span>
+      <h2>No Surprises.<br>No Stories.<br>Just <em>Verified</em> Cars.</h2>
+      <p>In Nigeria's car market, trust is everything. We built Shammy Autos on one principle: every car we sell, we'd be proud to drive ourselves.</p>
+    </div>
+    <div class="trust-points">
+      <div class="trust-pt reveal rd1">
+        <div class="tp-icon">✅</div>
+        <div>
+          <div class="tp-title">Every Car is Inspected Before Listing</div>
+          <div class="tp-desc">We physically inspect and document every vehicle. What you see is exactly what you get.</div>
+        </div>
+      </div>
+      <div class="trust-pt reveal rd2">
+        <div class="tp-icon">💰</div>
+        <div>
+          <div class="tp-title">Transparent Pricing — No Hidden Costs</div>
+          <div class="tp-desc">The price we quote is the price you pay. No last-minute additions. No surprises.</div>
+        </div>
+      </div>
+      <div class="trust-pt reveal rd3">
+        <div class="tp-icon">📑</div>
+        <div>
+          <div class="tp-title">Verified Documents & Ownership</div>
+          <div class="tp-desc">All documentation is clean and legally verified before any transaction is completed.</div>
+        </div>
+      </div>
+      <div class="trust-pt reveal rd4">
+        <div class="tp-icon">🏆</div>
+        <div>
+          <div class="tp-title">Trusted in Abuja's Premium Market</div>
+          <div class="tp-desc">We've built our reputation one satisfied client at a time. Ask anyone who's bought from us.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SHAMMY AUTOS -->
+<section class="section why-section">
+  <div class="sec-hd center reveal">
+    <span class="eyebrow">Why Shammy Autos</span>
+    <h2>Four Reasons Clients Choose Us</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-block reveal">
+      <div class="why-num">01</div>
+      <div class="why-title">Verified Vehicles Only</div>
+      <div class="why-desc">Every car in our inventory is inspected. We don't list what we haven't personally checked.</div>
+    </div>
+    <div class="why-block reveal rd1">
+      <div class="why-num">02</div>
+      <div class="why-title">Fast Response Time</div>
+      <div class="why-desc">Direct WhatsApp access to our team. No waiting days for a response — we reply fast.</div>
+    </div>
+    <div class="why-block reveal rd2">
+      <div class="why-num">03</div>
+      <div class="why-title">Abuja Market Expertise</div>
+      <div class="why-desc">We know Abuja's car market inside out — pricing, availability, and the best deals.</div>
+    </div>
+    <div class="why-block reveal rd3">
+      <div class="why-num">04</div>
+      <div class="why-title">End-to-End Support</div>
+      <div class="why-desc">From your first enquiry to final documentation — we guide you through every step.</div>
+    </div>
+  </div>
 </section>
 
 <!-- ABOUT -->
-
-<section id="about">
-
-    <div class="section-header reveal">
-
-        <span>ABOUT THE CEO</span>
-        <h2>The Mind Behind Splendof</h2>
-
+<section id="about" class="section about-section">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img class="about-img" src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=900&auto=format&fit=crop" alt="Shammy Autos">
+      <div class="about-badge">200+<span>Cars Delivered</span></div>
     </div>
-
-    <div class="about-grid">
-
-        <div class="ceo-card reveal">
-
-            <div class="ceo-image-wrap">
-
-                <!-- =========================================
-                CHANGE ONLY THIS IMAGE FILE WHENEVER NEEDED
-                File location:
-                images/splendof.png
-                ========================================== -->
-
-                <img src="images/splendof.png" alt="CEO Image" class="ceo-image">
-
-            </div>
-
-            <div class="ceo-badge">
-
-                <h4>Barrister Franklin Obiji</h4>
-                <p>Founder & Creative Director</p>
-
-            </div>
-
-        </div>
-
-        <div class="about-text reveal">
-
-            <h2>
-                Law. Precision. Storytelling.
-            </h2>
-
-            <p>
-
-                Splendof Photography is led by <span class="about-highlight">Barrister Franklin Obiji</span>, a graduate of the University of Nigeria, Nsukka (UNN) and a practicing legal professional with a refined artistic vision.
-
-            </p>
-
-            <p style="margin-top:1.5rem;">
-
-                Based in <span class="about-highlight">Gwarinpa, Abuja</span>, Splendof combines cinematic creativity with the discipline of legal precision — creating visual experiences that feel premium, emotional, and timeless.
-
-            </p>
-
-            <p style="margin-top:1.5rem;">
-
-                From luxury weddings and fashion editorials to elite corporate sessions and unforgettable events, every project is approached with intention, professionalism, and world-class creative direction.
-
-            </p>
-
-            <div style="margin-top:2rem;">
-
-                <p>📍 Saraha Home Security Estate, Gwarinpa</p>
-                <p>📸 Strictly By Bookings</p>
-                <p>🎬 Cinematic Editing & Direction</p>
-
-            </div>
-
-        </div>
-
+    <div class="reveal rd1">
+      <span class="eyebrow">About Shammy Autos</span>
+      <h2 style="color:#080F1F;font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:18px;line-height:1.2">Abuja's Trusted<br>Auto Dealership</h2>
+      <p style="color:#4a6a9a;line-height:1.9;font-size:0.93rem;margin-bottom:14px">Shammy Autos is a premium car dealership in Abuja focused on delivering quality vehicles with trust, clarity, and speed. We specialise in new cars, Direct Belgium imports, and verified Nigerian-used vehicles.</p>
+      <p style="color:#4a6a9a;line-height:1.9;font-size:0.93rem;margin-bottom:14px">Whether you're buying your first car or upgrading to something extraordinary, we deliver the right vehicle at the right price — with complete peace of mind.</p>
+      <div class="about-expanded" id="aboutExp">
+        <p style="color:#4a6a9a;line-height:1.9;font-size:0.93rem;margin-top:12px;margin-bottom:14px">Our philosophy is simple: <em>we don't just sell cars — we deliver presence.</em> We work with individuals, executives, and organisations who understand that the vehicle they drive says something about who they are.</p>
+        <p style="color:#4a6a9a;line-height:1.9;font-size:0.93rem;margin-bottom:14px">Located in Gwarinpa, Abuja, we serve clients across Nigeria. Our team combines deep automotive knowledge with honest dealing — a rare combination in this market.</p>
+      </div>
+      <button class="about-btn" id="aboutBtn" onclick="toggleAbout()">
+        Read Our Story <span class="arr">↓</span>
+      </button>
     </div>
-
+  </div>
 </section>
 
-<!-- PORTFOLIO -->
-
-<section id="portfolio">
-
-    <div class="section-header reveal">
-
-        <span>PORTFOLIO</span>
-        <h2>The Experience</h2>
-
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+  <div class="sec-hd center reveal" style="margin-bottom:50px">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Let's Get You Behind<br>the Right Wheel</h2>
+  </div>
+  <div class="contact-wrap reveal">
+    <div class="contact-form-card">
+      <h2>Send an Enquiry</h2>
+      <p>Tell us what you're looking for and we'll get back to you promptly.</p>
+      <div class="cta-row">
+        <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20car%20purchase.%20Please%20assist%20me." target="_blank" class="btn-wa-g">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="tel:+2340000000000" class="btn-call-dark">📞 Call Now</a>
+      </div>
+      <div class="cf-row">
+        <div class="cf-group">
+          <label>Full Name</label>
+          <input type="text" id="cfName" placeholder="Your name">
+        </div>
+        <div class="cf-group">
+          <label>Phone Number</label>
+          <input type="tel" id="cfPhone" placeholder="+234 000 000 0000">
+        </div>
+      </div>
+      <div class="cf-group">
+        <label>What Do You Need?</label>
+        <select id="cfNeed">
+          <option value="" disabled selected>Select an option</option>
+          <option>Buy a Car</option>
+          <option>Sell a Car</option>
+          <option>Car Sourcing</option>
+          <option>Car Swap</option>
+          <option>Fleet / Corporate Deal</option>
+          <option>Ride Booking</option>
+          <option>Documentation</option>
+        </select>
+      </div>
+      <div class="cf-group">
+        <label>Budget <span style="font-weight:400;color:#6A88B0">(optional)</span></label>
+        <input type="text" id="cfBudget" placeholder="e.g. ₦40M – ₦80M">
+      </div>
+      <div class="cf-group">
+        <label>Message</label>
+        <textarea id="cfMsg" placeholder="Tell us more about what you're looking for..."></textarea>
+      </div>
+      <button class="cf-submit" onclick="sendContact()">Send Enquiry via WhatsApp →</button>
+      <div class="cf-success" id="cfSuccess">✓ Redirecting to WhatsApp with your enquiry...</div>
     </div>
 
-    <div class="services-grid">
-
-        <div class="service-card reveal"
-        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20to%20book%20a%20Wedding%20Session.')">
-
-            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600&auto=format&fit=crop" alt="Wedding">
-
-            <div class="service-overlay">
-
-                <div class="service-content">
-
-                    <h3>Luxury Weddings</h3>
-
-                    <p>
-                        Emotional storytelling crafted into timeless cinematic memories.
-                    </p>
-
-                    <span class="service-btn">
-                        Book Wedding Session
-                    </span>
-
-                </div>
-
-            </div>
-
+    <div class="contact-info-panel">
+      <div class="info-card">
+        <div class="info-label">Phone / WhatsApp</div>
+        <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20vehicle%20purchase." target="_blank">
+          <div class="info-ico">📞</div>+234 000 000 0000
+        </a>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Email</div>
+        <a href="mailto:contact@shammyautos.com">
+          <div class="info-ico">✉️</div>contact@shammyautos.com
+        </a>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Location</div>
+        <p><div class="info-ico">📍</div>Gwarinpa, Abuja</p>
+      </div>
+      <div class="social-card">
+        <h4>Follow Shammy Autos</h4>
+        <div class="soc-row">
+          <a href="#" class="soc-btn" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="soc-btn" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="soc-btn" title="TikTok">
+            <svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.23 8.23 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+          </a>
+          <a href="https://wa.me/2340000000000" target="_blank" class="soc-btn" title="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
         </div>
-
-        <div class="service-card reveal"
-        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20a%20Fashion%20Shoot.')">
-
-            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1600&auto=format&fit=crop" alt="Fashion">
-
-            <div class="service-overlay">
-
-                <div class="service-content">
-
-                    <h3>Fashion & Editorial</h3>
-
-                    <p>
-                        Premium studio direction for modern brands and personalities.
-                    </p>
-
-                    <span class="service-btn">
-                        Book Fashion Shoot
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="service-card reveal"
-        onclick="window.open('https://wa.me/2348140231114?text=Hello%20Splendof,%20I%20want%20to%20book%20an%20Event%20Coverage.')">
-
-            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop" alt="Events">
-
-            <div class="service-overlay">
-
-                <div class="service-content">
-
-                    <h3>Events & Lifestyle</h3>
-
-                    <p>
-                        Capturing moments with elegance, energy, and cinematic detail.
-                    </p>
-
-                    <span class="service-btn">
-                        Book Event Coverage
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
+      </div>
     </div>
-
-</section>
-
-<!-- EXPERIENCE -->
-
-<section id="experience">
-
-    <div class="section-header reveal">
-
-        <span>WHY SPLENDOF</span>
-        <h2>Built For The Modern Era</h2>
-
-    </div>
-
-    <div class="feature-strip">
-
-        <div class="feature-card reveal">
-
-            <h3>Luxury Visual Direction</h3>
-
-            <p>
-                Every shoot is directed with a cinematic approach designed for modern digital storytelling and premium presentation.
-            </p>
-
-        </div>
-
-        <div class="feature-card reveal">
-
-            <h3>Fast Professional Delivery</h3>
-
-            <p>
-                Optimized editing workflow with professional color grading and polished final outputs.
-            </p>
-
-        </div>
-
-        <div class="feature-card reveal">
-
-            <h3>Creative Brand Identity</h3>
-
-            <p>
-                Photography crafted not just to look beautiful — but to elevate your personal and business image.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- BOOKING CTA -->
-
-<section>
-
-    <div class="booking-box reveal">
-
-        <h2>
-            Ready To Create Something Timeless?
-        </h2>
-
-        <p>
-
-            Whether it's a wedding, portrait session, fashion campaign, birthday, or private event — Splendof Photography delivers world-class visuals designed to leave lasting impact.
-
-        </p>
-
-        <div class="hero-buttons" style="justify-content:center; margin-top:2rem;">
-
-            <a href="https://wa.me/2348140231114?text=Hello%20Splendof%20Photography,%20I%20want%20to%20book%20a%20session." class="btn btn-primary">
-
-                Book Your Session
-
-            </a>
-
-        </div>
-
-    </div>
-
+  </div>
 </section>
 
 <!-- FOOTER -->
-
-<footer id="contact">
-
-    <div class="footer-card">
-
-        <div class="footer-grid">
-
-            <div>
-
-                <h2>
-                    SPLENDOF <span style="color:var(--gold)">PHOTOGRAPHY</span>
-                </h2>
-
-                <p style="margin-top:1.5rem;">
-
-                    Abuja's modern cinematic photography brand focused on premium storytelling, luxury visuals, and unforgettable experiences.
-
-                </p>
-
-                <div class="socials">
-
-                    <a href="https://instagram.com/splendofphotography" target="_blank">
-                        Instagram
-                    </a>
-
-                    <a href="https://instagram.com/weddingsbysplendof" target="_blank">
-                        Weddings
-                    </a>
-
-                    <a href="https://facebook.com/SplendofPhotography" target="_blank">
-                        Facebook
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="footer-links">
-
-                <h3 style="margin-bottom:1.5rem;">Navigation</h3>
-
-                <a href="#about">About</a>
-                <a href="#portfolio">Portfolio</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
-
-            </div>
-
-            <div class="footer-links">
-
-                <h3 style="margin-bottom:1.5rem;">Bookings</h3>
-
-                <a href="#">Weddings</a>
-                <a href="#">Events</a>
-                <a href="#">Fashion</a>
-                <a href="#">Private Sessions</a>
-
-            </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-            © 2026 Splendof Photography. Designed For The Modern Era.
-
-        </div>
-
+<footer id="footer" class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo-txt">Shammy<span>.</span>Autos</div>
+      <p>Premium vehicles. Verified deals. Seamless experience. Abuja's trusted automotive partner.</p>
+      <div class="footer-soc">
+        <a href="#" class="fsoc" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="fsoc" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="#" class="fsoc" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.3 6.3 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.23 8.23 0 004.84 1.56V6.79a4.85 4.85 0 01-1.07-.1z"/></svg>
+        </a>
+        <a href="https://wa.me/2340000000000" target="_blank" class="fsoc" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="white" width="15" height="15"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+      </div>
     </div>
-
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Car Sales</a>
+      <a href="#services">Car Sourcing</a>
+      <a href="#services">Documentation</a>
+      <a href="#services">After-Sales</a>
+      <a href="#services">Fleet Deals</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+2340000000000">+234 000 000 0000</a>
+      <a href="mailto:contact@shammyautos.com">contact@shammyautos.com</a>
+      <p>Gwarinpa, Abuja</p>
+      <p style="margin-top:4px;font-size:0.78rem;opacity:0.6">Serving all of Nigeria</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SHAMMY AUTOS · ALL RIGHTS RESERVED</p>
+    <p>PREMIUM VEHICLES · VERIFIED · ABUJA</p>
+  </div>
 </footer>
 
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <a href="https://wa.me/2340000000000?text=Hi%20Shammy%20Autos%2C%20I%E2%80%99d%20like%20to%20enquire%20about%20a%20vehicle.%20Please%20assist%20me." target="_blank" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" fill="white"/></svg>
+  </a>
+</div>
+
 <script>
+// Nav scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
 
-/* =========================
-NAV SCROLL EFFECT
-========================= */
+// Hero bg zoom on load
+window.addEventListener('load', () => document.getElementById('heroBg').classList.add('loaded'));
 
-const navbar = document.getElementById('navbar');
+// Mobile menu
+function toggleMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  btn.classList.toggle('open');
+  menu.classList.toggle('open');
+  document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+}
 
-window.addEventListener('scroll', () => {
+// Services toggle — one open at a time
+function toggleSvc(el) {
+  const was = el.classList.contains('active');
+  document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('active'));
+  if (!was) el.classList.add('active');
+}
 
-    if(window.scrollY > 50){
+// Vehicle card → WhatsApp
+function carMsg(car) {
+  const msg = encodeURIComponent(`Hi Shammy Autos, I'm interested in the ${car}. Please send full details and availability.`);
+  window.open(`https://wa.me/2340000000000?text=${msg}`, '_blank');
+}
 
-        navbar.classList.add('scrolled');
+// About expand
+function toggleAbout() {
+  const exp = document.getElementById('aboutExp');
+  const btn = document.getElementById('aboutBtn');
+  const isOpen = exp.classList.contains('open');
+  exp.classList.toggle('open');
+  btn.classList.toggle('open');
+  btn.innerHTML = isOpen ? 'Read Our Story <span class="arr">↓</span>' : 'Show Less <span class="arr">↑</span>';
+}
 
-    } else {
+// Ride booking → WhatsApp
+function sendBooking() {
+  const service = document.getElementById('bService').value;
+  const car     = document.getElementById('bCar').value;
+  const from    = document.getElementById('bFrom').value.trim();
+  const to      = document.getElementById('bTo').value.trim();
+  const date    = document.getElementById('bDate').value;
+  const time    = document.getElementById('bTime').value;
+  if (!service || !car || !from || !to || !date || !time) { alert('Please fill all fields.'); return; }
+  const fDate = new Date(date).toLocaleDateString('en-NG', { year:'numeric', month:'long', day:'numeric' });
+  const msg = `Hello Shammy Autos,\n\n*Ride Booking Request*\n📌 *Service:* ${service}\n🚘 *Car Type:* ${car}\n📍 *From:* ${from}\n🏁 *To:* ${to}\n📅 *Date:* ${fDate}\n⏰ *Time:* ${time}\n\nPlease confirm availability and pricing. Thank you.`;
+  document.getElementById('bSuccess').style.display = 'block';
+  document.querySelector('.bf-submit').style.display = 'none';
+  setTimeout(() => window.open(`https://wa.me/2340000000000?text=${encodeURIComponent(msg)}`, '_blank'), 500);
+}
 
-        navbar.classList.remove('scrolled');
+// Contact form → WhatsApp
+function sendContact() {
+  const name   = document.getElementById('cfName').value.trim();
+  const phone  = document.getElementById('cfPhone').value.trim();
+  const need   = document.getElementById('cfNeed').value;
+  const budget = document.getElementById('cfBudget').value.trim();
+  const msg    = document.getElementById('cfMsg').value.trim();
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  let txt = `Hi Shammy Autos, my name is ${name}.`;
+  if (need) txt += ` I'm looking to: ${need}.`;
+  if (budget) txt += ` Budget: ${budget}.`;
+  if (msg) txt += ` Details: ${msg}`;
+  txt += ` My contact: ${phone}.`;
+  document.getElementById('cfSuccess').style.display = 'block';
+  document.querySelector('.cf-submit').style.display = 'none';
+  setTimeout(() => window.open(`https://wa.me/2340000000000?text=${encodeURIComponent(txt)}`, '_blank'), 500);
+}
 
-    }
-
+// Set min date for booking
+window.addEventListener('DOMContentLoaded', () => {
+  const d = document.getElementById('bDate');
+  if (d) d.setAttribute('min', new Date().toISOString().split('T')[0]);
 });
 
-/* =========================
-REVEAL ANIMATION
-========================= */
-
-const reveals = document.querySelectorAll('.reveal');
-
-const observer = new IntersectionObserver(entries => {
-
-    entries.forEach(entry => {
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add('active');
-
-        }
-
-    });
-
-},{
-    threshold:0.1
-});
-
-reveals.forEach(item => {
-
-    observer.observe(item);
-
-});
-
-/* =========================
-PARALLAX HERO
-========================= */
-
-window.addEventListener('scroll', () => {
-
-    const scrolled = window.pageYOffset;
-
-    document.querySelector('.hero-video').style.transform =
-    `translateY(${scrolled * 0.25}px)`;
-
-});
-
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </script>
-
 </body>
 </html>
